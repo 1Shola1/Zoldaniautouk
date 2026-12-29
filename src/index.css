@@ -1,0 +1,218 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #101010;
+  --color-graphite: #1c1c1c;
+  --color-graphite-elevated: #242424;
+  --color-ivory: #f4f2ed;
+  --color-ivory-muted: #e9e6df;
+  --color-silver: #a7a7a0;
+  --color-ink: #141413;
+  --color-ink-muted: #52524e;
+}
+
+:root {
+  color-scheme: dark;
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  --container-max: 1360px;
+  --hairline-dark: rgba(167, 167, 160, 0.18);
+  --hairline-light: rgba(20, 20, 19, 0.12);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: #101010;
+  color: #f4f2ed;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Editorial container & 12-column grid spacing */
+.salon-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+@media (min-width: 768px) {
+  .salon-container {
+    padding-inline: 32px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .salon-container {
+    padding-inline: 48px;
+  }
+}
+
+.salon-section {
+  padding-block: 64px;
+}
+
+@media (min-width: 768px) {
+  .salon-section {
+    padding-block: 80px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .salon-section {
+    padding-block: 112px;
+  }
+}
+
+/* Typography helpers */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.type-hero {
+  font-family: var(--font-display);
+  font-size: clamp(2.375rem, 4.5vw, 4.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.type-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+.type-h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.5vw, 1.5rem);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+.hairline-t-dark {
+  border-top: 1px solid var(--hairline-dark);
+}
+
+.hairline-b-dark {
+  border-bottom: 1px solid var(--hairline-dark);
+}
+
+.hairline-t-light {
+  border-top: 1px solid var(--hairline-light);
+}
+
+.hairline-b-light {
+  border-bottom: 1px solid var(--hairline-light);
+}
+
+/* Smooth GPU-composited reveal */
+.reveal-mask {
+  overflow: hidden;
+}
+
+.reveal-item {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 620ms var(--ease-editorial),
+    transform 620ms var(--ease-editorial);
+}
+
+.reveal-item[data-visible="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Subtle horizontal scroll-snap track (zero scrollbar noise) */
+.snap-track {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.snap-track::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .snap-track {
+    gap: 24px;
+  }
+}
+
+/* Accessible focus rings */
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* Native range input styling for accessible Before/After comparator */
+.ba-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: ew-resize;
+}
+
+.ba-range:focus-visible {
+  outline: 2px solid #f4f2ed;
+  outline-offset: -4px;
+}
+
+.ba-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 48px;
+  height: 48px;
+  background: transparent;
+  border: 0;
+}
+
+.ba-range::-moz-range-thumb {
+  width: 48px;
+  height: 48px;
+  background: transparent;
+  border: 0;
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-item,
+  .reveal-item[data-visible="true"] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Zoldani Auto Salon",
+  "description": "Specialist automotive detailing, machine polishing, ceramic coating, and Paint Protection Film studio in Dunfermline, Scotland.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
